@@ -90,6 +90,7 @@ body {
   padding: 6px;
   text-align: left;
   background: #fff;
+  color: var(--text);
 }
 
 .day-cell.empty {
@@ -113,6 +114,19 @@ body {
   display: block;
   font-size: 0.75rem;
   font-weight: 600;
+  color: #000;
+}
+
+.day-total--warning {
+  color: #ffd400;
+}
+
+.day-total--warning-high {
+  color: #ff9800;
+}
+
+.day-total--danger {
+  color: #e53935;
 }
 
 .meal-list {
@@ -140,6 +154,7 @@ body {
   display: flex;
   justify-content: space-between;
   font-size: 0.95rem;
+  color: #000;
 }
 
 .meal-form {

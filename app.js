@@ -102,7 +102,10 @@ function renderCalendar() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `day-cell ${state.selectedDateKey === dateKey ? "selected" : ""}`.trim();
-    button.innerHTML = `<span class="day-number">${day}日</span><span class="day-total">${total.toFixed(1)} g</span>`;
+
+    const totalClass = getTotalFatLevelClass(total);
+    const totalMarkup = total > 0 ? `<span class="day-total ${totalClass}">${total.toFixed(1)} g</span>` : "";
+    button.innerHTML = `<span class="day-number">${day}日</span>${totalMarkup}`;
 
     button.addEventListener("click", () => {
       state.selectedDateKey = dateKey;
@@ -174,6 +177,19 @@ function setMealsForSelectedDate(meals) {
 function getTotalFat(dateKey) {
   const meals = state.records[dateKey] || [];
   return meals.reduce((sum, meal) => sum + meal.fat, 0);
+}
+
+function getTotalFatLevelClass(total) {
+  if (total > 30) {
+    return "day-total--danger";
+  }
+  if (total > 25) {
+    return "day-total--warning-high";
+  }
+  if (total > 20) {
+    return "day-total--warning";
+  }
+  return "";
 }
 
 function clearForm() {
