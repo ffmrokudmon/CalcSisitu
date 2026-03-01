@@ -101,10 +101,12 @@ function renderCalendar() {
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = `day-cell ${state.selectedDateKey === dateKey ? "selected" : ""}`.trim();
+    const weekday = date.getDay();
+    const weekendClass = weekday === 0 ? "sunday" : weekday === 6 ? "saturday" : "";
+    button.className = `day-cell ${weekendClass} ${state.selectedDateKey === dateKey ? "selected" : ""}`.trim();
 
     const totalClass = getTotalFatLevelClass(total);
-    const totalMarkup = total > 0 ? `<span class="day-total ${totalClass}">${total.toFixed(1)} g</span>` : "";
+    const totalMarkup = total > 0 ? `<span class="day-total ${totalClass}">${total.toFixed(1)}</span>` : "";
     button.innerHTML = `<span class="day-number">${day}日</span>${totalMarkup}`;
 
     button.addEventListener("click", () => {

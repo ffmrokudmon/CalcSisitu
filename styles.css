@@ -67,6 +67,7 @@ body {
   border-radius: 8px;
   min-width: 36px;
   min-height: 36px;
+  color: #000;
 }
 
 .weekday-row,
@@ -88,15 +89,28 @@ body {
   border-radius: 10px;
   min-height: 66px;
   padding: 6px;
-  text-align: left;
+  text-align: center;
   background: #fff;
   color: var(--text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .day-cell.empty {
   border: none;
   background: transparent;
 }
+
+.day-cell.sunday {
+  background: #fff1f5;
+}
+
+.day-cell.saturday {
+  background: #f1f7ff;
+}
+
 
 .day-cell.selected {
   border-color: var(--accent);
@@ -107,14 +121,17 @@ body {
 .day-number {
   font-size: 0.8rem;
   color: var(--muted);
+  width: 100%;
+  text-align: center;
+  align-self: flex-start;
 }
 
 .day-total {
-  margin-top: 8px;
   display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: #000;
+  margin: auto 0;
 }
 
 .day-total--warning {
