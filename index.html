@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>脂質記録カレンダー</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>脂質記録カレンダー</h1>
+        <p>日ごとの食事脂質（g）を記録</p>
+      </header>
+
+      <section class="calendar-card" aria-label="月間カレンダー">
+        <div class="calendar-nav">
+          <button id="prevMonth" class="nav-btn" aria-label="前の月">◀</button>
+          <h2 id="monthLabel" class="month-label"></h2>
+          <button id="nextMonth" class="nav-btn" aria-label="次の月">▶</button>
+        </div>
+        <div class="weekday-row" aria-hidden="true">
+          <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section class="day-panel" aria-live="polite">
+        <h3 id="selectedDateLabel">日付を選択してください</h3>
+        <ul id="mealList" class="meal-list"></ul>
+
+        <form id="mealForm" class="meal-form">
+          <input type="hidden" id="editingMealId" />
+          <label>
+            食事名
+            <input id="mealName" type="text" maxlength="40" placeholder="例: 朝食" required />
+          </label>
+          <label>
+            脂質(g)
+            <input
+              id="mealFat"
+              type="number"
+              min="0"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="例: 12.3"
+              required
+            />
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="saveMealBtn">登録</button>
+            <button type="button" id="deleteMealBtn" class="danger hidden">削除</button>
+            <button type="button" id="cancelEditBtn" class="secondary hidden">キャンセル</button>
+          </div>
+        </form>
+
+        <button id="addMealBtn" class="add-btn" disabled>＋ 食事を追加</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
